@@ -1,0 +1,132 @@
+package com.ecommerce.service;
+
+import com.ecommerce.model.Banner;
+import com.ecommerce.model.Product;
+import com.ecommerce.repository.BannerRepository;
+import com.ecommerce.repository.OrderRepository;
+import com.ecommerce.repository.ProductRepository;
+import com.ecommerce.repository.UserRepository;
+import org.springframework.stereotype.Service;
+
+import java.math.BigDecimal;
+import java.util.List;
+import java.util.Map;
+
+@Service
+public class DataManagementService {
+
+    private final ProductRepository productRepository;
+    private final BannerRepository bannerRepository;
+    private final OrderRepository orderRepository;
+    private final UserRepository userRepository;
+
+    public DataManagementService(ProductRepository productRepository, BannerRepository bannerRepository, OrderRepository orderRepository, UserRepository userRepository) {
+        this.productRepository = productRepository;
+        this.bannerRepository = bannerRepository;
+        this.orderRepository = orderRepository;
+        this.userRepository = userRepository;
+    }
+
+    public Map<String, Object> clearAllData() {
+        orderRepository.deleteAll();
+        productRepository.deleteAll();
+        bannerRepository.deleteAll();
+        userRepository.deleteAll();
+        return Map.of(
+                "status", "success",
+                "message", "All products, banners, orders, and users have been deleted."
+        );
+    }
+
+    public Map<String, Object> seedDefaultData() {
+        // 1. Seed Banners
+        if (bannerRepository.count() == 0) {
+            bannerRepository.save(Banner.builder()
+                    .title("Mega Festival Sale - Up to 70% Off on Top Brands")
+                    .imageUrl("https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1200&q=80")
+                    .linkUrl("#catalog")
+                    .active(true)
+                    .build());
+
+            bannerRepository.save(Banner.builder()
+                    .title("Next-Gen Tech & Laptops - Unbeatable Exchange Offers")
+                    .imageUrl("https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=1200&q=80")
+                    .linkUrl("#catalog")
+                    .active(true)
+                    .build());
+        }
+
+        // 2. Seed Products
+        if (productRepository.count() == 0) {
+            List<Product> products = List.of(
+                    Product.builder()
+                            .name("iPhone 15 Pro Max (256GB - Natural Titanium)")
+                            .price(new BigDecimal("1199.99"))
+                            .category("Mobiles")
+                            .stock(18)
+                            .imageUrl("https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=800&q=80")
+                            .description("Super Retina XDR display with ProMotion, A17 Pro chip, Titanium design with textured matte glass back.")
+                            .rating(4.9)
+                            .build(),
+
+                    Product.builder()
+                            .name("Samsung Galaxy S24 Ultra (512GB - Titanium Gray)")
+                            .price(new BigDecimal("1299.99"))
+                            .category("Mobiles")
+                            .stock(14)
+                            .imageUrl("https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=800&q=80")
+                            .description("Galaxy AI is here. 200MP camera with Quad Telephoto, Snapdragon 8 Gen 3 for Galaxy processor.")
+                            .rating(4.8)
+                            .build(),
+
+                    Product.builder()
+                            .name("Sony WH-1000XM5 Wireless Noise Cancelling Headphones")
+                            .price(new BigDecimal("349.99"))
+                            .category("Electronics")
+                            .stock(25)
+                            .imageUrl("https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=800&q=80")
+                            .description("Industry-leading noise cancellation optimized by two processors and 8 microphones. 30-hour battery life.")
+                            .rating(4.9)
+                            .build(),
+
+                    Product.builder()
+                            .name("MacBook Pro 16-inch M3 Max (36GB RAM, 1TB SSD)")
+                            .price(new BigDecimal("2499.00"))
+                            .category("Electronics")
+                            .stock(8)
+                            .imageUrl("https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80")
+                            .description("Liquid Retina XDR display, up to 22 hours battery life, advanced connectivity.")
+                            .rating(5.0)
+                            .build(),
+
+                    Product.builder()
+                            .name("Classic Tailored Wool Overcoat (Navy Blue)")
+                            .price(new BigDecimal("189.50"))
+                            .category("Fashion")
+                            .stock(30)
+                            .imageUrl("https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=800&q=80")
+                            .description("Crafted from premium Italian wool blend with a refined notched lapel and sleek silhouette.")
+                            .rating(4.7)
+                            .build(),
+
+                    Product.builder()
+                            .name("Ergonomic Mesh High-Back Executive Office Chair")
+                            .price(new BigDecimal("279.99"))
+                            .category("Home")
+                            .stock(12)
+                            .imageUrl("https://images.unsplash.com/photo-1580481077195-c22ae9876274?auto=format&fit=crop&w=800&q=80")
+                            .description("Breathable 3D mesh backrest, dynamic lumbar support, and 4D adjustable armrests.")
+                            .rating(4.8)
+                            .build()
+            );
+            productRepository.saveAll(products);
+        }
+
+        return Map.of(
+                "status", "success",
+                "message", "Default products and promotional banners have been populated into the storefront.",
+                "productCount", productRepository.count(),
+                "bannerCount", bannerRepository.count()
+        );
+    }
+}

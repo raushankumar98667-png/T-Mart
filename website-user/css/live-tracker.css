@@ -1,0 +1,195 @@
+/* Visual 4-Stage Live Order Tracking Stepper */
+.tracker-section {
+    padding: 30px 0 60px;
+}
+
+.tracker-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.tracker-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 16px;
+    border-bottom: 1px solid rgba(16, 185, 129, 0.15);
+    padding-bottom: 20px;
+}
+
+.tracker-title h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.tracker-title p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+.tracker-search-form {
+    display: flex;
+    gap: 10px;
+}
+
+.tracker-search-form input {
+    padding: 8px 14px;
+    background: #07130e;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-sm);
+    color: #ffffff;
+    font-size: 0.9rem;
+    width: 160px;
+    outline: none;
+}
+
+.tracker-search-form button {
+    padding: 8px 14px;
+    background: var(--brand-primary);
+    color: #06110c;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Stepper Bar */
+.stepper-container {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    margin: 40px 0 30px;
+}
+
+.stepper-line-track {
+    position: absolute;
+    top: 22px;
+    left: 40px;
+    right: 40px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    z-index: 1;
+}
+
+.stepper-line-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--brand-primary), var(--text-emerald));
+    box-shadow: 0 0 10px var(--brand-primary);
+    transition: width 0.6s ease;
+}
+
+.stepper-stage-node {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 130px;
+}
+
+.stage-circle {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #08130e;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+}
+
+.stage-name {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stage-sub {
+    font-size: 0.72rem;
+    color: var(--text-emerald);
+    margin-top: 4px;
+}
+
+/* Stepper States */
+.stepper-stage-node.completed .stage-circle {
+    background: var(--brand-primary);
+    border-color: var(--text-emerald);
+    color: #06110c;
+    box-shadow: 0 0 15px var(--brand-primary);
+}
+
+.stepper-stage-node.completed .stage-name {
+    color: #ffffff;
+}
+
+.stepper-stage-node.active .stage-circle {
+    background: #092015;
+    border-color: var(--brand-primary);
+    color: var(--brand-primary);
+    box-shadow: 0 0 20px var(--brand-primary);
+    animation: activeGlowPulse 1.8s infinite;
+}
+
+.stepper-stage-node.active .stage-name {
+    color: var(--brand-primary);
+    font-weight: 800;
+}
+
+@keyframes activeGlowPulse {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+    70% { box-shadow: 0 0 0 14px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* Tracking Details Box */
+.tracking-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    background: #081711;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    margin-top: 24px;
+}
+
+.meta-box h4 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+.meta-box p {
+    font-size: 0.95rem;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .stepper-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        padding-left: 20px;
+    }
+    .stepper-line-track { display: none; }
+    .stepper-stage-node { flex-direction: row; gap: 14px; width: auto; text-align: left; }
+    .tracking-meta-grid { grid-template-columns: 1fr; }
+}

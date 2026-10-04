@@ -1,0 +1,104 @@
+/* Responsive Promotional Banners (2 Desktop / 1 Mobile) */
+
+.banner-section {
+  padding: 16px 0 10px;
+}
+
+.banner-grid {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+}
+
+/* Desktop & Laptop Breakpoint (>= 992px): EXACTLY 2 Banners Side-by-Side */
+@media (min-width: 992px) {
+  .banner-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .banner-card {
+    height: 180px;
+  }
+}
+
+/* Tablet Breakpoint (768px - 991px) */
+@media (min-width: 768px) and (max-width: 991px) {
+  .banner-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .banner-card {
+    height: 160px;
+  }
+}
+
+/* Mobile Breakpoint (< 768px): EXACTLY 1 Full-Width Banner */
+@media (max-width: 767px) {
+  .banner-grid {
+    grid-template-columns: 1fr;
+  }
+  .banner-card {
+    height: 140px;
+  }
+  /* On mobile with multiple active banners, hide all except the first active one, or allow smooth horizontal scroll */
+  .banner-grid .banner-card:nth-child(n+2) {
+    display: none;
+  }
+}
+
+/* Banner Card Styling */
+.banner-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  background-color: #2a2a2a;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+  text-decoration: none;
+  display: block;
+}
+
+.banner-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.banner-card:hover .banner-img {
+  transform: scale(1.02);
+}
+
+.banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.65) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px 20px;
+}
+
+.banner-title {
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+  line-height: 1.3;
+}
+
+.banner-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent-gold);
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-top: 4px;
+  text-transform: uppercase;
+}

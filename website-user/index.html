@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApexMart | The Ultimate Storefront</title>
+  
+  <!-- Modern Clean Stylesheets -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header-search.css">
+  <link rel="stylesheet" href="css/responsive-banners.css">
+  <link rel="stylesheet" href="css/product-grid.css">
+  <link rel="stylesheet" href="css/cart-checkout.css">
+  <link rel="stylesheet" href="css/profile-tracker.css">
+</head>
+<body>
+
+  <!-- ================= STICKY TOP HEADER ================= -->
+  <header class="site-header">
+    <!-- 1. Top Navbar (Logo + Actions) -->
+    <div class="container header-top">
+      <!-- Brand Logo -->
+      <a href="#" class="brand-logo" onclick="window.location.reload()">
+        <span>ApexMart</span>
+        <span class="brand-sub">Explore <span class="brand-plus">Plus ★</span></span>
+      </a>
+
+      <!-- Action Controls -->
+      <div class="header-actions">
+        <!-- Guest Sign In & Register Buttons (Shown when logged out) -->
+        <button id="navAuthBtn" class="btn-nav-auth" style="display: none;">
+          <span>🔑</span>
+          <span>Sign In</span>
+        </button>
+        <button id="navRegisterBtn" class="btn-nav-auth" style="display: none; background: #ffe500; color: #1e293b; font-weight: 800; border-color: #ffd600;">
+          <span>📝</span>
+          <span>Register</span>
+        </button>
+
+        <!-- Logged-in User Profile Dropdown (Shown when logged in) -->
+        <div id="profileTriggerWrapper" class="profile-dropdown-wrapper" style="display: none;">
+          <button id="profileTrigger" class="profile-trigger-btn">
+            <div id="headerUserAvatar" class="avatar-circle">RK</div>
+            <span id="headerUserName" class="profile-user-text">Raushan</span>
+            <span style="font-size:0.75rem;">▼</span>
+          </button>
+
+          <!-- Profile Dropdown Menu -->
+          <div id="profileDropdownMenu" class="profile-dropdown-menu">
+            <div class="profile-dropdown-header">
+              <span id="dropdownUserName" class="profile-user-name">Raushan Kumar</span>
+              <span id="dropdownUserPhone" class="profile-user-phone">+91 98765 43210</span>
+            </div>
+            <button id="menuMyOrders" class="dropdown-item">📦 My Orders</button>
+            <button id="menuSavedAddresses" class="dropdown-item">📍 Saved Addresses</button>
+            <button id="menuSecurity" class="dropdown-item">🔒 Security & Token</button>
+            <div class="dropdown-divider"></div>
+            <button id="menuLogout" class="dropdown-item" style="color:#d32f2f;">🚪 Logout</button>
+          </div>
+        </div>
+
+        <!-- Header Cart Button -->
+        <button id="headerCartBtn" class="cart-header-btn">
+          <div class="cart-icon-wrapper">
+            <span style="font-size: 1.25rem;">🛒</span>
+            <span id="cartBadgeCount" class="cart-badge">0</span>
+          </div>
+          <span class="cart-label">Cart</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. Search Bar Strip (Positioned BELOW Top Bar and ABOVE Category Strip) -->
+    <div class="search-strip">
+      <div class="container">
+        <div class="search-container">
+          <div class="search-input-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="globalSearchInput" class="search-input" placeholder="Search for Products, Brands and More..." autocomplete="off">
+            <button id="searchClearBtn" class="search-clear-btn" title="Clear search">✕</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Category Strip (Positioned BELOW Search Bar Strip) -->
+    <nav class="category-strip">
+      <div class="container category-strip-inner">
+        <button class="category-chip active" data-category="All">All Categories</button>
+        <button class="category-chip" data-category="Mobiles">📱 Mobiles</button>
+        <button class="category-chip" data-category="Electronics">💻 Electronics</button>
+        <button class="category-chip" data-category="Fashion">👔 Fashion</button>
+        <button class="category-chip" data-category="Home">🏠 Home & Living</button>
+        <button class="category-chip" data-category="Beauty">✨ Beauty & Grooming</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="container" style="flex: 1;">
+
+    <!-- Responsive Promotional Banners (2 Desktop / 1 Mobile) -->
+    <section class="banner-section">
+      <div id="promoBannersGrid" class="banner-grid">
+        <!-- Rendered dynamically by catalog.js -->
+      </div>
+    </section>
+
+    <!-- Product Showcase Catalog -->
+    <section class="catalog-section" id="catalog">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span>Top Deals on Products</span>
+          <span id="catalogCountBadge" class="item-count-badge"></span>
+        </h2>
+      </div>
+
+      <!-- 4-to-5 Col Desktop / 2-Col Mobile Product Grid -->
+      <div id="productCatalogGrid" class="product-grid">
+        <!-- Rendered dynamically by catalog.js -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= AUTHENTICATION MODAL (SIGN IN & REGISTER) ================= -->
+  <div id="authModal" class="app-modal">
+    <div class="modal-header">
+      <div class="modal-title">
+        <span>🔐</span>
+        <span>Account Authentication</span>
+      </div>
+      <button class="modal-close-btn" data-close-modal>✕</button>
+    </div>
+    <div class="modal-body">
+      <!-- Tabs: Sign In vs Register -->
+      <div class="auth-modal-tabs">
+        <button id="tabLoginBtn" class="auth-tab-btn active">Sign In</button>
+        <button id="tabRegisterBtn" class="auth-tab-btn">Register</button>
+      </div>
+
+      <!-- Form 1: Sign In -->
+      <form id="loginForm" class="auth-form-card">
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" id="loginEmail" class="form-input" placeholder="e.g. your.email@example.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" required>
+        </div>
+        <button type="submit" id="btnSubmitLogin" class="btn-proceed-checkout" style="margin-top: 10px;">
+          Sign In with JWT ➔
+        </button>
+        <div class="auth-switch-prompt">
+          New to ApexMart? <span id="linkToRegister" class="auth-switch-link">Register New Account</span>
+        </div>
+      </form>
+
+      <!-- Form 2: Register -->
+      <form id="registerForm" class="auth-form-card" style="display: none;">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" id="regName" class="form-input" placeholder="e.g. Raushan Kumar" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" id="regEmail" class="form-input" placeholder="name@example.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" id="regPhone" class="form-input" placeholder="+91 98765 43210" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Default Delivery Destination</label>
+          <textarea id="regAddress" class="form-textarea" rows="2" placeholder="Street, City, State, Postal Code"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Choose Password</label>
+          <input type="password" id="regPassword" class="form-input" placeholder="Create a secure password" required>
+        </div>
+        <button type="submit" id="btnSubmitRegister" class="btn-proceed-checkout" style="margin-top: 10px;">
+          Register Account ➔
+        </button>
+        <div class="auth-switch-prompt">
+          Already have an account? <span id="linkToLogin" class="auth-switch-link">Sign In</span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= SLIDE-OVER CART & CHECKOUT DRAWER ================= -->
+  <aside id="cartDrawer" class="cart-drawer">
+    <div class="drawer-header">
+      <div class="drawer-title">
+        <span>🛒</span>
+        <span>My Shopping Cart</span>
+      </div>
+      <button id="closeCartBtn" class="drawer-close-btn" title="Close Cart">✕</button>
+    </div>
+
+    <div class="drawer-content">
+      <!-- Empty Cart View -->
+      <div id="cartEmptyView" class="cart-empty-view" style="display: none;">
+        <div class="empty-cart-icon">🛒</div>
+        <div class="empty-cart-title">Your Cart is Empty</div>
+        <div class="empty-cart-sub">Explore our catalog and discover exciting deals today!</div>
+        <button class="btn-start-shopping" onclick="CartManager.closeCart()">Shop Now</button>
+      </div>
+
+      <!-- Cart Items -->
+      <div id="cartItemsList"></div>
+
+      <!-- Shipping & Customer Details Form -->
+      <div id="checkoutDetailsSection" class="checkout-section-box">
+        <div class="checkout-box-title">
+          <span>📍</span>
+          <span>Delivery Details</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Customer Name</label>
+          <input type="text" id="checkoutCustomerName" class="form-input" placeholder="Full Name">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" id="checkoutCustomerPhone" class="form-input" placeholder="Phone Number">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Choose Delivery Destination</label>
+          <div id="checkoutSavedAddressList" class="saved-address-quickselect"></div>
+          <textarea id="checkoutDeliveryAddress" class="form-textarea" rows="2" placeholder="Street Address, City, Postal Code"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drawer Footer -->
+    <div id="cartDrawerFooter" class="drawer-footer">
+      <div class="bill-summary">
+        <div class="bill-row">
+          <span>Subtotal</span>
+          <span id="cartSubtotalAmount">$0.00</span>
+        </div>
+        <div class="bill-row">
+          <span>Delivery Charges</span>
+          <span class="free-badge">FREE</span>
+        </div>
+        <div class="bill-row total-row">
+          <span>Total Amount</span>
+          <span id="cartTotalAmount">$0.00</span>
+        </div>
+      </div>
+      <button id="btnProceedCheckout" class="btn-proceed-checkout">
+        Proceed to Place Order ➔
+      </button>
+    </div>
+  </aside>
+
+  <!-- ================= USER PROFILE MODAL ================= -->
+  <div id="userProfileModal" class="app-modal">
+    <div class="modal-header">
+      <div class="modal-title">
+        <span>👤</span>
+        <span>Customer Account & Profile</span>
+      </div>
+      <button class="modal-close-btn" data-close-modal>✕</button>
+    </div>
+    <div class="modal-body">
+      <!-- Profile Header Summary -->
+      <div class="profile-card-top">
+        <div id="modalAvatarLarge" class="profile-avatar-large">RK</div>
+        <div class="profile-main-meta">
+          <h3 id="modalUserName">Raushan Kumar</h3>
+          <p id="modalUserMeta">raushan.kumar@example.com • +91 98765 43210</p>
+        </div>
+      </div>
+
+      <!-- Tab 1: Saved Addresses -->
+      <div id="profileAddressesTab">
+        <div class="profile-section-title">
+          <span>Saved Delivery Destinations</span>
+        </div>
+        <div id="savedAddressesList"></div>
+
+        <form id="addAddressForm" class="add-address-form">
+          <input type="text" id="newAddressInput" class="add-address-input" placeholder="Enter new delivery address..." required>
+          <button type="submit" class="btn-save-address">+ Add Address</button>
+        </form>
+      </div>
+
+      <!-- Tab 2: Order History -->
+      <div id="profileOrdersTab" style="display: none;">
+        <div class="profile-section-title">
+          <span>Your Past Orders</span>
+        </div>
+        <div id="profileOrderHistoryList" class="order-history-list"></div>
+      </div>
+
+      <!-- Tab 3: Security & Session -->
+      <div id="profileSecurityTab" style="display: none;">
+        <div class="profile-section-title">
+          <span>Authentication & JWT Token</span>
+        </div>
+        <div style="background:#f5f5f5; padding:12px; border-radius:6px; font-family:monospace; font-size:0.8rem; word-break:break-all;">
+          Bearer <span id="displayJwtToken">JWT-active</span>
+        </div>
+        <p style="color:#777; font-size:0.8rem; margin-top:8px;">
+          This cryptographically signed JWT token authorizes private customer operations.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LIVE 4-STEP STEPPER ORDER TRACKER MODAL ================= -->
+  <div id="orderTrackerModal" class="app-modal">
+    <div class="modal-header">
+      <div class="modal-title">
+        <span>📦</span>
+        <span>Live Order Fulfillment Tracker</span>
+      </div>
+      <button class="modal-close-btn" data-close-modal>✕</button>
+    </div>
+    <div class="modal-body">
+      <!-- Tracker Meta Header -->
+      <div class="tracker-meta-header">
+        <div id="trackerDisplayOrderId" class="tracker-order-id">Order #1001</div>
+        <div id="trackerLiveSyncStatus" class="tracker-sync-status">
+          <span class="sync-pulse-dot"></span>
+          <span>Live Sync Active (2s)</span>
+        </div>
+      </div>
+
+      <!-- 4-Step Stepper Progress Bar -->
+      <div class="stepper-progress-wrapper">
+        <div class="stepper-track-bg"></div>
+        <div id="stepperProgressFill" class="stepper-track-fill"></div>
+
+        <!-- Node 1: PLACED -->
+        <div id="stepNode-placed" class="step-node active">
+          <div class="step-circle">1</div>
+          <div class="step-label">Placed</div>
+        </div>
+
+        <!-- Node 2: PACKAGING -->
+        <div id="stepNode-packaging" class="step-node">
+          <div class="step-circle">2</div>
+          <div class="step-label">Packaging</div>
+        </div>
+
+        <!-- Node 3: SHIPPED -->
+        <div id="stepNode-shipped" class="step-node">
+          <div class="step-circle">3</div>
+          <div class="step-label">Shipped</div>
+        </div>
+
+        <!-- Node 4: DELIVERED -->
+        <div id="stepNode-delivered" class="step-node">
+          <div class="step-circle">4</div>
+          <div class="step-label">Delivered</div>
+        </div>
+      </div>
+
+      <!-- Stage Detail Notification Box -->
+      <div class="stage-detail-box">
+        <div id="stageIconLarge" class="stage-icon-large">📦</div>
+        <div>
+          <div id="stageTextTitle" class="stage-text-title">Order Received</div>
+          <div id="stageTextSub" class="stage-text-sub">Fulfillment team has accepted your order and queued items for processing.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar (< 768px) -->
+  <nav class="mobile-bottom-nav">
+    <div class="mobile-nav-items">
+      <a href="#catalog" class="mobile-nav-item active">
+        <span class="mobile-nav-icon">🏠</span>
+        <span>Home</span>
+      </a>
+      <button class="mobile-nav-item" onclick="document.getElementById('globalSearchInput').focus()">
+        <span class="mobile-nav-icon">🔍</span>
+        <span>Search</span>
+      </button>
+      <button id="mobileCartBtn" class="mobile-nav-item">
+        <span class="mobile-nav-icon">🛒</span>
+        <span id="mobileCartBadgeCount" class="mobile-cart-badge">0</span>
+        <span>Cart</span>
+      </button>
+      <button class="mobile-nav-item" onclick="ProfileManager.openProfileModal('addresses')">
+        <span class="mobile-nav-icon">👤</span>
+        <span>Profile</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Global Backdrop Overlay -->
+  <div id="drawerOverlay" class="drawer-overlay"></div>
+
+  <!-- Client Application Scripts -->
+  <script src="js/user-config.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/order-tracker.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      ProfileManager.init();
+      SearchManager.init();
+      CatalogManager.init();
+      CartManager.init();
+      OrderTracker.init();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApexCommerce | Owner Admin Portal</title>
+
+  <!-- Modern Administrative Stylesheets -->
+  <link rel="stylesheet" href="css/admin-layout.css">
+  <link rel="stylesheet" href="css/admin-tables.css">
+</head>
+<body>
+
+  <!-- Sidebar Navigation -->
+  <aside id="adminSidebar" class="admin-sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand-wrapper">
+        <div class="sidebar-logo-icon">⚡</div>
+        <div>
+          <div class="sidebar-brand-name">ApexCommerce</div>
+          <div class="sidebar-brand-sub">Owner Admin Console</div>
+        </div>
+      </div>
+      <button id="btnCloseSidebar" class="sidebar-close-btn" title="Close Menu">✕</button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-tab-btn active" data-tab="products">
+        <span class="nav-tab-icon">📦</span>
+        <span>Product Inventory</span>
+      </button>
+
+      <button class="nav-tab-btn" data-tab="banners">
+        <span class="nav-tab-icon">🖼️</span>
+        <span>Promo Banners</span>
+      </button>
+
+      <button class="nav-tab-btn" data-tab="orders">
+        <span class="nav-tab-icon">📋</span>
+        <span>Orders & Delivery</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="security-status-dot"></span>
+      <span>X-Owner-Key: Active (Port 5501)</span>
+    </div>
+  </aside>
+
+  <!-- Mobile Sidebar Backdrop Overlay -->
+  <div id="ownerSidebarOverlay" class="sidebar-overlay"></div>
+
+  <!-- Main Management Area -->
+  <main class="admin-main">
+    <!-- Topbar -->
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button id="btnOwnerSidebarToggle" class="hamburger-btn" title="Toggle Navigation">☰</button>
+        <h1 id="pageTitle" class="page-header-title">Product Inventory & Catalog Management</h1>
+      </div>
+      <div class="topbar-actions" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <button id="btnSeedDefaultData" class="btn-primary-action" style="padding: 6px 12px; font-size: 0.8rem; background: #16a34a;" title="Populate Storefront with Default Products & Banners">
+          ✨ Load Default Data
+        </button>
+        <button id="btnClearAllData" class="btn-action-delete" style="padding: 6px 12px; font-size: 0.8rem;" title="Clear all products and banners">
+          🗑️ Clear All Data
+        </button>
+        <div class="topbar-badge">
+          <span>🛡️ Security Key:</span>
+          <code style="color:var(--primary); font-weight:700;">SecretOwnerKey2026</code>
+        </div>
+      </div>
+    </header>
+
+    <!-- Scrollable Workspace Panels -->
+    <div class="admin-content-scroll">
+
+      <!-- ================= WORKSPACE TAB 1: PRODUCTS ================= -->
+      <section id="view-products" class="workspace-view active">
+        <!-- Add Product Card -->
+        <div class="admin-card">
+          <div class="card-header">
+            <h2 class="card-title">+ Add New Product to Storefront</h2>
+            <button type="button" id="btnFillSampleProduct" class="btn-action-toggle" style="font-size:0.78rem;">
+              🪄 Fill Sample Product
+            </button>
+          </div>
+          <div class="card-body">
+            <form id="addProductForm">
+              <div class="form-grid-3col">
+                <div class="form-field">
+                  <label>Product Title</label>
+                  <input type="text" id="prodName" placeholder="e.g. Sony WH-1000XM5 Headphones" required>
+                </div>
+                <div class="form-field">
+                  <label>Price (USD)</label>
+                  <input type="number" id="prodPrice" step="0.01" min="1" placeholder="349.99" required>
+                </div>
+                <div class="form-field">
+                  <label>Category</label>
+                  <select id="prodCategory" required>
+                    <option value="Mobiles">Mobiles</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Fashion">Fashion</option>
+                    <option value="Home">Home & Living</option>
+                    <option value="Beauty">Beauty & Grooming</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid-2col">
+                <div class="form-field">
+                  <label>Initial Stock Quantity</label>
+                  <input type="number" id="prodStock" min="1" value="20" required>
+                </div>
+                <div class="form-field">
+                  <label>Product Image URL</label>
+                  <input type="text" id="prodImageUrl" placeholder="https://images.unsplash.com/photo-..." required>
+                </div>
+              </div>
+
+              <div class="form-field" style="margin-bottom: 14px;">
+                <label>Product Description</label>
+                <textarea id="prodDescription" rows="2" placeholder="Brief technical specifications and highlights..."></textarea>
+              </div>
+
+              <div class="form-field" style="margin-bottom: 16px;">
+                <label>Image Preview</label>
+                <div class="image-preview-box">
+                  <img id="productImagePreview" src="" alt="Preview" style="display: none;">
+                </div>
+              </div>
+
+              <button type="submit" class="btn-primary-action">
+                <span>✓</span>
+                <span>Publish Product to Catalog</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Product Inventory Table Card -->
+        <div class="admin-card">
+          <div class="card-header">
+            <h2 class="card-title">Live Storefront Inventory</h2>
+          </div>
+          <div class="card-body" style="padding: 0;">
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Image</th>
+                    <th>Product Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="productsTableBody">
+                  <!-- Populated dynamically by product-manager.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= WORKSPACE TAB 2: BANNERS ================= -->
+      <section id="view-banners" class="workspace-view">
+        <!-- Add Banner Card -->
+        <div class="admin-card">
+          <div class="card-header">
+            <h2 class="card-title">+ Upload New Promotional Banner</h2>
+            <button type="button" id="btnFillSampleBanner" class="btn-action-toggle" style="font-size:0.78rem;">
+              🪄 Fill Sample Banner
+            </button>
+          </div>
+          <div class="card-body">
+            <form id="addBannerForm">
+              <div class="form-grid-2col">
+                <div class="form-field">
+                  <label>Banner Promotional Title</label>
+                  <input type="text" id="bannerTitle" placeholder="e.g. Festive Super Deals - Up to 70% Off" required>
+                </div>
+                <div class="form-field">
+                  <label>Destination Link (Hash/URL)</label>
+                  <input type="text" id="bannerLinkUrl" value="#catalog">
+                </div>
+              </div>
+
+              <div class="form-field" style="margin-bottom: 14px;">
+                <label>Banner Image URL (Recommended: 1200x400)</label>
+                <input type="url" id="bannerImageUrl" placeholder="https://images.unsplash.com/photo-..." required>
+              </div>
+
+              <div class="form-field" style="margin-bottom: 16px;">
+                <label>Banner Preview</label>
+                <div class="image-preview-box" style="height: 140px;">
+                  <img id="bannerImagePreview" src="" alt="Banner Preview" style="display: none; height:100%; width:100%; object-fit:cover;">
+                </div>
+              </div>
+
+              <button type="submit" class="btn-primary-action">
+                <span>✓</span>
+                <span>Activate Promotional Banner</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Banner List Table Card -->
+        <div class="admin-card">
+          <div class="card-header">
+            <h2 class="card-title">Configured Promotional Banners</h2>
+          </div>
+          <div class="card-body" style="padding: 0;">
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Preview</th>
+                    <th>Banner Title</th>
+                    <th>Link Target</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="bannersTableBody">
+                  <!-- Populated dynamically by banner-manager.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= WORKSPACE TAB 3: ORDERS ================= -->
+      <section id="view-orders" class="workspace-view">
+        <div class="admin-card">
+          <div class="card-header">
+            <h2 class="card-title">Customer Order Fulfillment & Delivery Status Dispatcher</h2>
+          </div>
+          <div class="card-body" style="padding: 0;">
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer & Phone</th>
+                    <th>Delivery Address</th>
+                    <th>Items & Bill</th>
+                    <th>Status</th>
+                    <th>Fulfill Status</th>
+                    <th>Time</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersTableBody">
+                  <!-- Populated dynamically by order-workflow.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Admin Scripts -->
+  <script src="js/owner-config.js"></script>
+  <script src="js/product-manager.js"></script>
+  <script src="js/banner-manager.js"></script>
+  <script src="js/order-workflow.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      OwnerConfig.init();
+      ProductManager.init();
+      BannerManager.init();
+      OrderWorkflow.init();
+    });
+  </script>
+</body>
+</html>
