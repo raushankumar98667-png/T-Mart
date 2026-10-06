@@ -49,4 +49,5 @@ com\ecommerce\dto\CheckoutDto.class
 com\ecommerce\model\Order$OrderBuilder.class
 com\ecommerce\repository\package-info.class
 com\ecommerce\dto\UserProfileDto.class
+com\ecommerce\service\IdSequenceService.class
 com\ecommerce\dto\OrderPlacementDto$OrderItemDto.class

@@ -32,6 +32,7 @@ D:\ecommerce-ecosystem\backend-api\src\main\java\com\ecommerce\repository\Produc
 D:\ecommerce-ecosystem\backend-api\src\main\java\com\ecommerce\repository\UserRepository.java
 D:\ecommerce-ecosystem\backend-api\src\main\java\com\ecommerce\service\BannerService.java
 D:\ecommerce-ecosystem\backend-api\src\main\java\com\ecommerce\service\DataManagementService.java
+D:\ecommerce-ecosystem\backend-api\src\main\java\com\ecommerce\service\IdSequenceService.java
 D:\ecommerce-ecosystem\backend-api\src\main\java\com\ecommerce\service\OrderService.java
 D:\ecommerce-ecosystem\backend-api\src\main\java\com\ecommerce\service\package-info.java
 D:\ecommerce-ecosystem\backend-api\src\main\java\com\ecommerce\service\ProductService.java

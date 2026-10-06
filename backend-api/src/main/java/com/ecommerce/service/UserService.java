@@ -18,10 +18,12 @@ public class UserService {
 
     private final UserRepository userRepository;
     private final JwtService jwtService;
+    private final IdSequenceService idSequenceService;
 
-    public UserService(UserRepository userRepository, JwtService jwtService) {
+    public UserService(UserRepository userRepository, JwtService jwtService, IdSequenceService idSequenceService) {
         this.userRepository = userRepository;
         this.jwtService = jwtService;
+        this.idSequenceService = idSequenceService;
     }
 
     public AuthResponseDto register(RegisterRequestDto dto) {
@@ -36,6 +38,7 @@ public class UserService {
         }
 
         UserProfile user = UserProfile.builder()
+                .id(idSequenceService.nextId("users"))
                 .name(dto.getName())
                 .email(dto.getEmail().toLowerCase().trim())
                 .phone(dto.getPhone())

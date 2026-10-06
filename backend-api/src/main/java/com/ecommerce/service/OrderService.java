@@ -17,9 +17,11 @@ import java.util.Optional;
 public class OrderService {
 
     private final OrderRepository orderRepository;
+    private final IdSequenceService idSequenceService;
 
-    public OrderService(OrderRepository orderRepository) {
+    public OrderService(OrderRepository orderRepository, IdSequenceService idSequenceService) {
         this.orderRepository = orderRepository;
+        this.idSequenceService = idSequenceService;
     }
 
     public List<Order> getAllOrders() {
@@ -36,6 +38,7 @@ public class OrderService {
 
     public Order placeOrder(CheckoutDto dto) {
         Order order = Order.builder()
+                .id(idSequenceService.nextId("orders"))
                 .customerName(dto.getCustomerName())
                 .customerPhone(dto.getCustomerPhone())
                 .deliveryAddress(dto.getDeliveryAddress())

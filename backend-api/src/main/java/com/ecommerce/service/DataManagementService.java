@@ -19,12 +19,14 @@ public class DataManagementService {
     private final BannerRepository bannerRepository;
     private final OrderRepository orderRepository;
     private final UserRepository userRepository;
+    private final IdSequenceService idSequenceService;
 
-    public DataManagementService(ProductRepository productRepository, BannerRepository bannerRepository, OrderRepository orderRepository, UserRepository userRepository) {
+    public DataManagementService(ProductRepository productRepository, BannerRepository bannerRepository, OrderRepository orderRepository, UserRepository userRepository, IdSequenceService idSequenceService) {
         this.productRepository = productRepository;
         this.bannerRepository = bannerRepository;
         this.orderRepository = orderRepository;
         this.userRepository = userRepository;
+        this.idSequenceService = idSequenceService;
     }
 
     public Map<String, Object> clearAllData() {
@@ -42,6 +44,7 @@ public class DataManagementService {
         // 1. Seed Banners
         if (bannerRepository.count() == 0) {
             bannerRepository.save(Banner.builder()
+                    .id(idSequenceService.nextId("banners"))
                     .title("Mega Festival Sale - Up to 70% Off on Top Brands")
                     .imageUrl("https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1200&q=80")
                     .linkUrl("#catalog")
@@ -49,6 +52,7 @@ public class DataManagementService {
                     .build());
 
             bannerRepository.save(Banner.builder()
+                    .id(idSequenceService.nextId("banners"))
                     .title("Next-Gen Tech & Laptops - Unbeatable Exchange Offers")
                     .imageUrl("https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=1200&q=80")
                     .linkUrl("#catalog")
@@ -60,6 +64,7 @@ public class DataManagementService {
         if (productRepository.count() == 0) {
             List<Product> products = List.of(
                     Product.builder()
+                            .id(idSequenceService.nextId("products"))
                             .name("iPhone 15 Pro Max (256GB - Natural Titanium)")
                             .price(new BigDecimal("1199.99"))
                             .category("Mobiles")
@@ -70,6 +75,7 @@ public class DataManagementService {
                             .build(),
 
                     Product.builder()
+                            .id(idSequenceService.nextId("products"))
                             .name("Samsung Galaxy S24 Ultra (512GB - Titanium Gray)")
                             .price(new BigDecimal("1299.99"))
                             .category("Mobiles")
@@ -80,6 +86,7 @@ public class DataManagementService {
                             .build(),
 
                     Product.builder()
+                            .id(idSequenceService.nextId("products"))
                             .name("Sony WH-1000XM5 Wireless Noise Cancelling Headphones")
                             .price(new BigDecimal("349.99"))
                             .category("Electronics")
@@ -90,6 +97,7 @@ public class DataManagementService {
                             .build(),
 
                     Product.builder()
+                            .id(idSequenceService.nextId("products"))
                             .name("MacBook Pro 16-inch M3 Max (36GB RAM, 1TB SSD)")
                             .price(new BigDecimal("2499.00"))
                             .category("Electronics")
@@ -100,6 +108,7 @@ public class DataManagementService {
                             .build(),
 
                     Product.builder()
+                            .id(idSequenceService.nextId("products"))
                             .name("Classic Tailored Wool Overcoat (Navy Blue)")
                             .price(new BigDecimal("189.50"))
                             .category("Fashion")
@@ -110,6 +119,7 @@ public class DataManagementService {
                             .build(),
 
                     Product.builder()
+                            .id(idSequenceService.nextId("products"))
                             .name("Ergonomic Mesh High-Back Executive Office Chair")
                             .price(new BigDecimal("279.99"))
                             .category("Home")

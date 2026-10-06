@@ -12,9 +12,11 @@ import java.util.Optional;
 public class BannerService {
 
     private final BannerRepository bannerRepository;
+    private final IdSequenceService idSequenceService;
 
-    public BannerService(BannerRepository bannerRepository) {
+    public BannerService(BannerRepository bannerRepository, IdSequenceService idSequenceService) {
         this.bannerRepository = bannerRepository;
+        this.idSequenceService = idSequenceService;
     }
 
     public List<Banner> getActiveBanners() {
@@ -27,6 +29,7 @@ public class BannerService {
 
     public Banner createBanner(BannerRequestDto dto) {
         Banner banner = Banner.builder()
+                .id(idSequenceService.nextId("banners"))
                 .title(dto.getTitle())
                 .imageUrl(dto.getImageUrl())
                 .linkUrl(dto.getLinkUrl())

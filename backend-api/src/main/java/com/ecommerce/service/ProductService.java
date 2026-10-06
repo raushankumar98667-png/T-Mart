@@ -12,9 +12,11 @@ import java.util.Optional;
 public class ProductService {
 
     private final ProductRepository productRepository;
+    private final IdSequenceService idSequenceService;
 
-    public ProductService(ProductRepository productRepository) {
+    public ProductService(ProductRepository productRepository, IdSequenceService idSequenceService) {
         this.productRepository = productRepository;
+        this.idSequenceService = idSequenceService;
     }
 
     public List<Product> getAllProducts() {
@@ -47,6 +49,7 @@ public class ProductService {
 
     public Product createProduct(ProductRequestDto dto) {
         Product product = Product.builder()
+                .id(idSequenceService.nextId("products"))
                 .name(dto.getName())
                 .price(dto.getPrice())
                 .category(dto.getCategory())
