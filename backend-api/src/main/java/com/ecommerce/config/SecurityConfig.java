@@ -28,12 +28,11 @@ public class SecurityConfig {
                 .cors(cors -> cors.configurationSource(request -> {
                     var config = new org.springframework.web.cors.CorsConfiguration();
                     config.setAllowCredentials(true);
-                    config.addAllowedOrigin("http://localhost:5500");
-                    config.addAllowedOrigin("http://127.0.0.1:5500");
-                    config.addAllowedOrigin("http://localhost:5501");
-                    config.addAllowedOrigin("http://127.0.0.1:5501");
-                    config.addAllowedOrigin("http://localhost:3000");
-                    config.addAllowedOrigin("http://127.0.0.1:3000");
+                    config.addAllowedOriginPattern("https://*.onrender.com");
+                    config.addAllowedOriginPattern("http://*.onrender.com");
+                    config.addAllowedOriginPattern("http://localhost:*");
+                    config.addAllowedOriginPattern("http://127.0.0.1:*");
+                    config.addAllowedOriginPattern("*");
                     config.addAllowedHeader("*");
                     config.addAllowedMethod("*");
                     config.addExposedHeader("X-Owner-Key");

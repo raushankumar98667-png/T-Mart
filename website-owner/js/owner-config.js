@@ -2,7 +2,18 @@
  * Owner Dashboard Configuration, API Key Injection & Tab Router
  */
 const OwnerConfig = {
-  API_BASE: 'http://localhost:8080/api/owner',
+  API_BASE: (function() {
+    if (window.APEX_API_BASE) return window.APEX_API_BASE.replace(/\/$/, '') + '/api/owner';
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('api_url')) {
+      const custom = params.get('api_url').replace(/\/$/, '');
+      localStorage.setItem('apex_backend_url', custom);
+      return custom + '/api/owner';
+    }
+    const saved = localStorage.getItem('apex_backend_url');
+    if (saved) return saved.replace(/\/$/, '') + '/api/owner';
+    return 'http://localhost:8080/api/owner';
+  })(),
   OWNER_SECRET_KEY: 'SecretOwnerKey2026',
 
   init() {

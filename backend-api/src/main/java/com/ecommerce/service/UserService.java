@@ -102,14 +102,15 @@ public class UserService {
     public UserProfile getDefaultUser() {
         return userRepository.findAll().stream().findFirst().orElseGet(() -> {
             UserProfile defaultUser = UserProfile.builder()
+                    .id(idSequenceService.nextId("users"))
                     .name("Raushan Kumar")
                     .email("raushan.kumar@example.com")
                     .phone("+91 98765 43210")
                     .password("secret123")
                     .avatarInitials("RK")
                     .savedAddresses(new ArrayList<>(List.of(
-                            "742 Evergreen Terrace, Springfield, OR 97477",
-                            "Flat 402, Skyline Towers, Sector 62, Bangalore - 560103"
+                            "Flat 402, Skyline Towers, Sector 62, Noida, UP - 201301",
+                            "Plot 12, Indiranagar 100ft Road, Bengaluru, Karnataka - 560038"
                     )))
                     .sessionToken("user-demo-session-token-2026")
                     .build();

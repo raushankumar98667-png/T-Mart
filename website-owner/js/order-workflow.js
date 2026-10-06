@@ -55,7 +55,7 @@ const OrderWorkflow = {
               ${itemsSummary}
             </div>
             <div style="font-weight:800; color:#0f172a; margin-top:4px;">
-              $${Number(order.totalAmount).toFixed(2)}
+              ₹${Number(order.totalAmount).toLocaleString('en-IN')}
             </div>
           </td>
           <td>

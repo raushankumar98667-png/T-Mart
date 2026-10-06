@@ -65,7 +65,7 @@ const ProductManager = {
           <div style="font-size:0.75rem; color:#64748b;">${p.description ? p.description.substring(0, 60) + '...' : ''}</div>
         </td>
         <td><span class="status-pill" style="background:#f1f5f9; color:#475569;">${p.category}</span></td>
-        <td><strong>$${Number(p.price).toFixed(2)}</strong></td>
+        <td><strong>₹${Number(p.price).toLocaleString('en-IN')}</strong></td>
         <td>
           <span style="font-weight:700; color:${p.stock < 10 ? '#dc2626' : '#16a34a'}">
             ${p.stock} units
@@ -162,7 +162,7 @@ const ProductManager = {
     const samples = [
       {
         name: "Sony WH-1000XM5 Wireless Headphones",
-        price: 349.99,
+        price: 29990,
         category: "Electronics",
         stock: 25,
         imageUrl: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=800&q=80",
@@ -170,19 +170,35 @@ const ProductManager = {
       },
       {
         name: "iPhone 15 Pro Max (256GB - Titanium)",
-        price: 1199.99,
+        price: 134900,
         category: "Mobiles",
         stock: 18,
         imageUrl: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=800&q=80",
-        description: "Super Retina XDR display with ProMotion, A17 Pro chip, Titanium design."
+        description: "Super Retina XDR display with ProMotion, A17 Pro chip, Titanium design with textured matte glass back."
       },
       {
-        name: "Classic Tailored Wool Overcoat (Navy Blue)",
-        price: 189.50,
+        name: "Manyavar Royal Ethnic Kurta & Pajama Set",
+        price: 2999,
         category: "Fashion",
         stock: 30,
         imageUrl: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=800&q=80",
-        description: "Crafted from premium Italian wool blend with a refined notched lapel."
+        description: "Premium festive silk-blend jacquard kurta designed for traditional celebrations and weddings."
+      },
+      {
+        name: "OnePlus 12 5G (256GB - Emerald Green)",
+        price: 64999,
+        category: "Mobiles",
+        stock: 20,
+        imageUrl: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+        description: "4th Gen Hasselblad Camera for Mobile, Snapdragon 8 Gen 3, 100W SUPERVOOC charging."
+      },
+      {
+        name: "boAt Airdopes 141 ANC True Wireless Earbuds",
+        price: 1299,
+        category: "Electronics",
+        stock: 50,
+        imageUrl: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=800&q=80",
+        description: "Active Noise Cancellation up to 32dB, 42 hours total playback, ENx quad mics."
       }
     ];
 

@@ -1,0 +1,46 @@
+services:
+  # ==========================================
+  # 1. Unified Spring Boot REST API Service
+  # ==========================================
+  - type: web
+    name: ecommerce-backend-api
+    runtime: docker
+    rootDir: backend-api
+    dockerfilePath: Dockerfile
+    plan: free
+    healthCheckPath: /api/user/banners
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: MONGODB_ATLAS_URI
+        sync: false # Set in Render dashboard with your MongoDB Atlas connection string
+      - key: MONGODB_DATABASE
+        value: ecommerce
+
+  # ==========================================
+  # 2. Customer Storefront (Static SPA)
+  # ==========================================
+  - type: web
+    name: ecommerce-website-user
+    runtime: static
+    rootDir: website-user
+    buildCommand: ""
+    staticPublishPath: .
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+  # ==========================================
+  # 3. Owner Admin Portal (Static SPA)
+  # ==========================================
+  - type: web
+    name: ecommerce-website-owner
+    runtime: static
+    rootDir: website-owner
+    buildCommand: ""
+    staticPublishPath: .
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

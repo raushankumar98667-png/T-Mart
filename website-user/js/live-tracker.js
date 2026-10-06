@@ -69,13 +69,13 @@ function renderTrackerUI(order) {
 
     if (orderIdLabel) orderIdLabel.textContent = `#${order.id}`;
     if (orderAddressLabel) orderAddressLabel.textContent = order.address || 'Standard Delivery';
-    if (orderTotalLabel) orderTotalLabel.textContent = `$${Number(order.total || 0).toFixed(2)}`;
+    if (orderTotalLabel) orderTotalLabel.textContent = `₹${Number(order.total || 0).toLocaleString('en-IN')}`;
 
     if (orderItemsContainer && order.items) {
         orderItemsContainer.innerHTML = order.items.map(it => `
             <div style="display: flex; justify-content: space-between; font-size: 0.85rem; padding: 4px 0;">
                 <span>${it.quantity}x ${it.productName}</span>
-                <span style="font-weight: 700; color: #fbbf24;">$${Number(it.price * it.quantity).toFixed(2)}</span>
+                <span style="font-weight: 700; color: #fbbf24;">₹${Number(it.price * it.quantity).toLocaleString('en-IN')}</span>
             </div>
         `).join('');
     }

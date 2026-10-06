@@ -449,7 +449,7 @@ const ProfileManager = {
     container.innerHTML = orders.map(order => `
       <div class="order-history-item">
         <div class="order-history-info">
-          <h4>Order #${order.id} • $${Number(order.totalAmount).toFixed(2)}</h4>
+          <h4>Order #${order.id} • ₹${Number(order.totalAmount).toLocaleString('en-IN')}</h4>
           <p>${new Date(order.createdAt).toLocaleDateString()} • ${order.items ? order.items.length : 1} item(s)</p>
           <span class="badge badge-${order.status.toLowerCase()}">${order.status}</span>
         </div>
