@@ -58,7 +58,7 @@ const CatalogManager = {
 
     container.innerHTML = banners.map(banner => `
       <div class="banner-card">
-        <img class="banner-img" src="${banner.imageUrl}" alt="${banner.title}" loading="lazy">
+        <img class="banner-img" src="${banner.imageUrl}" alt="${banner.title}" loading="lazy" decoding="async">
         <div class="banner-overlay">
           <div class="banner-title">${banner.title}</div>
           <span class="banner-cta">Shop Deals Now ➔</span>
@@ -129,7 +129,7 @@ const CatalogManager = {
         <div class="product-card" data-product-id="${product.id}">
           <div class="product-image-container">
             <span class="discount-pill">20% OFF</span>
-            <img class="product-img" src="${product.imageUrl}" alt="${product.name}" loading="lazy" onerror="this.src='https://placehold.co/400?text=Product'">
+            <img class="product-img" src="${product.imageUrl}" alt="${product.name}" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/400?text=Product'">
           </div>
           <div class="product-info">
             <div class="product-category-tag">${product.category}</div>

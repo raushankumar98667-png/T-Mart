@@ -60,6 +60,14 @@ const CartManager = {
 
     this.updateCartBadge();
 
+    // High conversion toast & analytics
+    if (window.showToast) {
+      window.showToast(`🛒 Added "${product.name}" to cart`, 'success');
+    }
+    if (window.AnalyticsTracker) {
+      window.AnalyticsTracker.track('add_to_cart', { id: product.id, name: product.name, price: product.price });
+    }
+
     // Visual button feedback
     const cardBtn = document.querySelector(`.product-card[data-product-id="${productId}"] .btn-add-cart`);
     if (cardBtn) {
@@ -275,6 +283,14 @@ const CartManager = {
     if (checkoutBtn) {
       checkoutBtn.disabled = false;
       checkoutBtn.innerHTML = 'Proceed to Place Order ➔';
+    }
+
+    // High conversion toast & analytics
+    if (window.showToast) {
+      window.showToast(`🎉 Order #${order.id} placed successfully!`, 'success');
+    }
+    if (window.AnalyticsTracker) {
+      window.AnalyticsTracker.track('order_placed', { orderId: order.id, total: order.totalAmount });
     }
 
     // Immediately open Live Order Tracker!

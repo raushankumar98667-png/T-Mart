@@ -174,6 +174,13 @@ const ProfileManager = {
     this.renderLoggedOutNav();
     this.closeAllModals();
 
+    if (window.showToast) {
+      window.showToast('You have been logged out securely.', 'info');
+    }
+    if (window.AnalyticsTracker) {
+      window.AnalyticsTracker.track('logout');
+    }
+
     // Immediately open Auth Modal on the Register tab as requested
     this.openAuthModal('register');
   },
@@ -210,11 +217,17 @@ const ProfileManager = {
   },
 
   async handleLogin() {
+    if (window.ProductionEngine && ProductionEngine.isSpam(document.getElementById('loginForm'))) {
+      console.warn('Bot form submission blocked.');
+      return;
+    }
+
     const email = document.getElementById('loginEmail')?.value.trim();
     const password = document.getElementById('loginPassword')?.value;
 
     if (!email || !password) {
-      alert('Please enter your email and password.');
+      if (window.showToast) window.showToast('Please enter your email and password.', 'error');
+      else alert('Please enter your email and password.');
       return;
     }
 
@@ -265,11 +278,24 @@ const ProfileManager = {
       UserConfig.setToken(authData.token);
       this.setAuthenticatedUser(authData.user);
       this.closeAllModals();
-      alert(`✓ Welcome back, ${authData.user.name}!`);
+
+      if (window.showToast) {
+        window.showToast(`✓ Welcome back, ${authData.user.name}!`, 'success');
+      } else {
+        alert(`✓ Welcome back, ${authData.user.name}!`);
+      }
+      if (window.AnalyticsTracker) {
+        window.AnalyticsTracker.track('login_success', { email: authData.user.email });
+      }
     }
   },
 
   async handleRegister() {
+    if (window.ProductionEngine && ProductionEngine.isSpam(document.getElementById('registerForm'))) {
+      console.warn('Bot form submission blocked.');
+      return;
+    }
+
     const name = document.getElementById('regName')?.value.trim();
     const email = document.getElementById('regEmail')?.value.trim();
     const phone = document.getElementById('regPhone')?.value.trim();
@@ -277,7 +303,8 @@ const ProfileManager = {
     const password = document.getElementById('regPassword')?.value;
 
     if (!name || !email || !password || !phone) {
-      alert('Please fill out all required fields (Name, Email, Phone, Password).');
+      if (window.showToast) window.showToast('Please fill out all required fields.', 'error');
+      else alert('Please fill out all required fields (Name, Email, Phone, Password).');
       return;
     }
 
@@ -327,7 +354,15 @@ const ProfileManager = {
       UserConfig.setToken(authData.token);
       this.setAuthenticatedUser(authData.user);
       this.closeAllModals();
-      alert(`✓ Account registered successfully! Welcome, ${authData.user.name}.`);
+
+      if (window.showToast) {
+        window.showToast(`✓ Account registered! Welcome, ${authData.user.name}.`, 'success');
+      } else {
+        alert(`✓ Account registered successfully! Welcome, ${authData.user.name}.`);
+      }
+      if (window.AnalyticsTracker) {
+        window.AnalyticsTracker.track('register_success', { email: authData.user.email });
+      }
     }
   },
 
